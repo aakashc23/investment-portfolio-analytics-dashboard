@@ -2,26 +2,35 @@
 
 A live, end-to-end data analytics platform tracking 12 government-backed stocks across 4 sectors and 3 regions, with INR-adjusted currency returns for Indian investors.
 
-**🔗 [Live Dashboard](https://app.powerbi.com/view?r=eyJrIjoiMWI2NDBjMGMtNjY3Yy00ZTMzLTkwNjktNThmYjdmNWE4YTYzIiwidCI6ImZlZjEwZjBjLTVkY2MtNDU5OC05N2VkLTY2M2MyYmNlNDJhNSJ9)**
+## Dashboard Screenshots
+
+<div align="center">
+  <img src="Prep%20Files/Screenshots/Portfolio%20Diversification%20Analysis.png" alt="Portfolio Risk & Diversification Analysis" width="49%">
+  <img src="Prep%20Files/Screenshots/Currency%20Appreciation.png" alt="FX Risk & Currency Impact" width="49%">
+</div>
+<div align="center">
+  <img src="Prep%20Files/Screenshots/Overall%20Category%20Performance.png" alt="Sector Alpha Generation" width="49%">
+  <img src="Prep%20Files/Screenshots/Investment%20Calculator.png" alt="Return Simulation & Tax Modeling" width="49%">
+</div>
 
 ---
-## Business Problem
+## Business Problem & Value Proposition
 
-A young Indian investor wants to diversify globally across 4 high-conviction sectors — Nuclear Energy, Rare Earth Minerals, Oil, and Automotive — spanning 3 regions (North America, Europe, Asia). But stock returns in USD, GBP, or EUR don't tell the real story. If a US stock gains 20% but the rupee weakens from ₹83 to ₹86 per dollar, the actual INR return is 24.3%, not 20%.
+Institutional and retail investors seeking global diversification face significant **foreign exchange (FX) risk** that often distorts true asset performance. For an INR-denominated portfolio exposed to North American, European, and Asian equities across 4 high-conviction sectors (Nuclear, Rare Earths, Oil, Automotive), unhedged currency fluctuations can entirely wipe out—or artificially inflate—generated alpha. For example, a 20% gain in a USD equity during a period of INR depreciation (e.g., ₹83 to ₹86) yields a 24.3% true return.
 
-**This dashboard solves that problem** — it shows true returns after currency conversion, identifies the best risk-adjusted investments, and reveals which stock combinations actually provide diversification.
+**This end-to-end data product solves this quantitative challenge** by establishing a single source of truth for **cross-asset correlation, Sharpe ratio optimization, and FX-adjusted returns**. It empowers portfolio managers and analysts to evaluate risk-adjusted yields, uncover genuine diversification benefits, and simulate post-tax capital accumulation.
 
 ---
 
-## Key Features
+## Key Features & Analytics Capabilities
 
-- **Live Data Pipeline** — Automated daily ingestion from Twelve Data API + Yahoo Finance, refreshed at 2:30 AM IST
-- **INR-Adjusted Returns** — Every stock's return converted to Indian Rupees, showing real investor returns after forex impact
-- **Medallion Architecture** — Bronze (raw) → Silver (cleaned) → Gold (analytics-ready), 15 tables across 3 layers
-- **DirectQuery Dashboard** — Published Power BI dashboard queries SQL Server in real-time via On-premises Data Gateway
-- **7 Gold Tables** — Pre-calculated metrics including Pearson correlation matrix (66 stock pairs), Sharpe ratios, dividend analysis
-- **Dynamic DAX Measures** — Year-filtered calculations using CALCULATE, FIRSTDATE/LASTDATE, AVERAGEX patterns
-- **Investment Calculator** — What-if parameter page for simulating returns with custom tax rates
+- **Enterprise Data Pipeline** — Fully automated ETL orchestration ingesting market data via Twelve Data API & Yahoo Finance, ensuring high-fidelity daily updates.
+- **FX-Adjusted Performance Tracking** — Real-time isolation of currency impact from underlying equity performance for accurate NAV calculations.
+- **Medallion Architecture (Bronze/Silver/Gold)** — Robust data modeling ensuring data quality, deduplication, and analytics-ready structures across 15 tables.
+- **DirectQuery & Real-Time Analytics** — Live Power BI dashboard querying a SQL Server backend via On-premises Data Gateway for zero-latency insights.
+- **Quantitative Portfolio Metrics** — Automated calculation of Pearson correlation matrices (66 asset pairs), annualized Sharpe ratios, and dividend yield forecasting.
+- **Advanced DAX & Time-Intelligence** — Dynamic parameterization utilizing `CALCULATE`, `AVERAGEX`, and `TOPN` patterns for custom time-horizon analysis.
+- **Capital Modeling Engine** — Interactive 'What-If' parameters for simulating portfolio growth, tax liabilities, and net distributable returns.
 
 ---
 
@@ -176,11 +185,13 @@ Global-Investment-Portfolio-Analytics/
 │   ├── 04_Python_Automation_Documentation.md
 │   ├── 05_Indexes_Documentation.md
 │   └── 06_PowerBI_Publishing_Documentation.md
-├── screenshots/
-│   ├── dashboard_nuclear.png
-│   ├── dashboard_currency.png
-│   ├── dashboard_category.png
-│   └── dashboard_diversification.png
+├── Prep Files/
+│   ├── Screenshots/
+│   │   ├── Portfolio Diversification Analysis.png
+│   │   ├── Currency Appreciation.png
+│   │   ├── Overall Category Performance.png
+│   │   └── Investment Calculator.png
+│   └── ... (Other setup files)
 └── theme/
     └── GlobalPortfolioTheme.json
 ```
